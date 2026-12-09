@@ -1,18 +1,156 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Data scientist portfolio featuring selected projects, background, and contact links.">
-<title>Data Scientist | Portfolio</title>
-<style>
-:root{color-scheme:dark;--bg:#0b1017;--surface:#131c27;--border:#293443;--text:#e9f0f5;--muted:#a4b3c2;--accent:#8ce9cc}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace;line-height:1.7}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}.container{width:min(1080px,calc(100% - 40px));margin:auto}.nav-wrap{position:sticky;top:0;z-index:30;background:#0b1017eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:800;letter-spacing:-.05em;font-size:1.1rem}.brand span,.accent{color:var(--accent)}.nav-links{display:flex;align-items:center;gap:34px}.nav-links>a,.drop-trigger{font:inherit;color:var(--muted);font-size:.88rem;transition:color .2s}.nav-links>a:hover,.drop-trigger:hover{color:var(--accent)}.dropdown{position:relative}.drop-trigger{border:0;background:none;cursor:pointer;padding:18px 0}.drop-trigger:after{content:'⌄';margin-left:8px}.drop-menu{position:absolute;right:0;top:100%;width:260px;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 20px 40px #0007;opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s}.dropdown:hover .drop-menu,.dropdown:focus-within .drop-menu,.dropdown.open .drop-menu{opacity:1;visibility:visible;transform:translateY(0)}.drop-menu a{display:block;padding:11px 12px;border-radius:7px;font-size:.82rem;color:var(--muted)}.drop-menu a:hover{background:#233344;color:var(--accent)}.hero{padding:130px 0 120px;max-width:800px}.eyebrow{color:var(--accent);font-size:.85rem;letter-spacing:.08em}.hero h1{font-size:clamp(2.8rem,7vw,5.6rem);line-height:1.13;letter-spacing:-.085em;margin:20px 0 26px}.hero p{color:var(--muted);font-size:clamp(.95rem,1.7vw,1.12rem);max-width:650px}.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:35px}.btn{display:inline-block;border:1px solid var(--accent);padding:12px 22px;border-radius:7px;font-size:.88rem;background:var(--accent);color:#0b1017;font-weight:700}.btn.secondary{background:transparent;color:var(--accent)}.btn:hover{filter:brightness(1.1)}section.content{padding:65px 0;border-top:1px solid var(--border)}h2{font-size:1.55rem;letter-spacing:-.05em;margin:0 0 16px}.section-intro{color:var(--muted);margin:0 0 30px;max-width:660px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--surface);border:1px solid var(--border);padding:25px;border-radius:12px;transition:border-color .2s,transform .2s}.card:hover{border-color:var(--accent);transform:translateY(-3px)}.card small{color:var(--accent)}.card h3{font-size:1rem;margin:16px 0 8px}.card p,.about-text{font-size:.88rem;color:var(--muted)}.card .card-link{color:var(--accent);font-size:.82rem}.about-text{max-width:750px}footer{border-top:1px solid var(--border);padding:38px 0 55px}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-inner p{font-size:.8rem;color:var(--muted)}.social{display:flex;gap:25px;font-size:.88rem}.social a:hover{color:var(--accent)}@media(max-width:700px){nav{min-height:70px}.nav-links{gap:17px}.nav-links>a,.drop-trigger{font-size:.77rem}.drop-menu{right:-55px;width:min(270px,85vw)}.hero{padding:90px 0}.cards{grid-template-columns:1fr}.footer-inner{align-items:flex-start;flex-direction:column}.social{gap:20px}}@media(max-width:360px){.container{width:calc(100% - 28px)}.nav-links{gap:11px}.brand{font-size:.92rem}}
-</style>
-</head>
-<body>
-<header class="nav-wrap"><nav class="container" aria-label="Main navigation"><a class="brand" href="#home">&lt;data<span>scientist</span>/&gt;</a><div class="nav-links"><a href="#home">Home</a><div class="dropdown" id="projects-dropdown"><button class="drop-trigger" id="projects-trigger" aria-expanded="false" aria-controls="projects-menu" aria-haspopup="true">Projects</button><div class="drop-menu" id="projects-menu"><a href="projects/predictive-modeling.html">01 / Predictive Modeling</a><a href="projects/data-visualization.html">02 / Data Visualization</a><a href="projects/experimental-analysis.html">03 / Experimental Analysis</a><a href="#projects">View all projects →</a></div></div><a href="#about">About</a></div></nav></header>
-<main><section id="home" class="container hero"><div class="eyebrow">// HELLO, WORLD. I'M A DATA SCIENTIST.</div><h1>Finding clarity<br>in <span class="accent">complex data.</span></h1><p>I turn messy datasets into meaningful insights. Through statistics, machine learning, and thoughtful storytelling, I build solutions that help people make smarter decisions.</p><div class="actions"><a class="btn" href="#projects">Explore my work ↗</a><a class="btn secondary" href="#contact">Get in touch</a></div></section><section id="projects" class="content"><div class="container"><h2>01 / Selected projects</h2><p class="section-intro">A few ways I use data to answer interesting questions. Replace these sample projects with your own work.</p><div class="cards"><a class="card" href="projects/predictive-modeling.html"><small>PYTHON · MACHINE LEARNING</small><h3>Predictive Modeling ↗</h3><p>Building interpretable models to forecast outcomes and support decisions.</p><span class="card-link">View project →</span></a><a class="card" href="projects/data-visualization.html"><small>R · DATA STORYTELLING</small><h3>Data Visualization ↗</h3><p>Making complex patterns understandable through clear visual narratives.</p><span class="card-link">View project →</span></a><a class="card" href="projects/experimental-analysis.html"><small>STATISTICS · INFERENCE</small><h3>Experimental Analysis ↗</h3><p>Using statistical testing to separate real signals from random variation.</p><span class="card-link">View project →</span></a></div></div></section><section id="about" class="content"><div class="container"><h2>02 / About me</h2><p class="about-text">I'm a curious, detail-oriented data scientist who loves the intersection of mathematics, technology, and real-world impact. I enjoy asking the right questions, exploring the data behind them, and communicating what matters in a way anyone can understand.</p><p class="about-text">My toolkit includes Python, R, SQL, statistical modeling, and data visualization. I believe the best analysis is both rigorous and useful.</p></div></section></main>
-<footer id="contact"><div class="container footer-inner"><div><h2>Let's connect<span class="accent">.</span></h2><p>Open to collaboration, thoughtful questions, and interesting problems.</p><p>© <span id="year"></span> Data Scientist Portfolio</p></div><div class="social"><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></footer>
-<script>
-const dropdown=document.getElementById('projects-dropdown');const trigger=document.getElementById('projects-trigger');trigger.addEventListener('click',()=>{const isOpen=dropdown.classList.toggle('open');trigger.setAttribute('aria-expanded',String(isOpen))});document.addEventListener('click',e=>{if(!dropdown.contains(e.target)){dropdown.classList.remove('open');trigger.setAttribute('aria-expanded','false')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){dropdown.classList.remove('open');trigger.setAttribute('aria-expanded','false');trigger.focus()}});document.querySelectorAll('.drop-menu a').forEach(a=>a.addEventListener('click',()=>{dropdown.classList.remove('open');trigger.setAttribute('aria-expanded','false')}));document.getElementById('year').textContent=new Date().getFullYear();
-</script>
-</body></html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Brooklyn Pollmann - Statistics and Business</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <!-- Font Awesome icons (free version)-->
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+    </head>
+    <body>
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-light" id="mainNav">
+            <div class="container px-4 px-lg-5">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    Menu
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto py-4 py-lg-0">
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="../webapp.html">Choose Your Own Adventure</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="../fromscratch.html">From Scratch</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Page Header-->
+        <header class="masthead" style="background-image: url('assets/img/ymountain-byuphoto.jpeg')">
+            <div class="container position-relative px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <div class="site-heading">
+                            <h1>Brooklyn Pollmann</h1>
+                            <span class="subheading">Statistics and Business Analytics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Main Content-->
+        <div class="container px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5 justify-content-center">
+                <div class="col-md-10 col-lg-8 col-xl-7">
+                    <!-- Post preview-->
+                    <div class="post-preview">
+                        <h2>Educational Background</h2>
+                        <ul>
+                            <li>Champlin Park High School — Minnesota</li>
+                            <li>
+                                Brigham Young University — Provo, Utah
+                                <ul>
+                                    <li>Major: Statistics</li>
+                                    <li>Intended minor: Strategic Management</li>
+                                    <li>GPA: 4.0</li>
+                                    <li>Expected graduation: April 2029</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Divider-->
+                    <hr class="my-4" />
+                    <!-- Post preview-->
+                    <div class="post-preview">
+                        <h2>Work Experience</h2>
+                        <ul>
+                            <li>
+                                Sprout Tax and Accounting | Tax Preparer
+                                <ul>
+                                    <li>Prepared tax documents, entered data, organized client records in Drake Tax Software, and assisted with account balancing in Excel.</li>
+                                    <li>Coordinated client communication by phone, email, in person, and mail.</li>
+                                </ul>
+                            </li>
+                            <li>
+                                BYU Theatre and Media Arts Department | Administrative Assistant
+                                <ul>
+                                    <li>Coordinate with faculty to gather and organize information supporting student experiences and department operations.</li>
+                                    <li>Maintain scholarship, educational experience, and grant records in Excel and department databases.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Divider-->
+                    <hr class="my-4" />
+                    <!-- Post preview-->
+                    <div class="post-preview">
+                        <h2>Volunteer Experience</h2>
+                        <ul>
+                            <li>
+                                The Church of Jesus Christ of Latter-day Saints | Missionary, Riverside, California | August 2024–February 2026
+                                <ul>
+                                    <li><strong>Sister Training Leader:</strong> Mentored 6–10 missionaries through individual coaching and leadership development; collaborated with mission leadership to organize and lead trainings for 20–100 missionaries.</li>
+                                    <li><strong>Language Coordinator:</strong> Identified mission-wide language-learning needs and advised the mission president on strategies, helping implement training presentations and language-learning policies.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Divider-->
+                    <hr class="my-4" />
+                    <!-- Post preview-->
+                    <div class="post-preview">
+                        <h2>Skills</h2>
+                        <ul>
+                            <li>Microsoft Office, including Excel</li>
+                            <li>Drake Tax Software</li>
+                            <li>Spanish (fluent)</li>
+                            <li>Professional Communication</li>
+                        </ul>
+                    </div>
+                    <!-- Divider-->
+                    <hr class="my-4" />
+                    <!-- Pager-->
+                    </div>
+            </div>
+        </div>
+        <!-- Footer-->
+        <footer class="border-top">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <ul class="list-inline text-center">
+                            <li class="list-inline-item">
+                                <a href="https://www.instagram.com/brooklyn.pollmann/">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fas fa-circle fa-stack-2x"></i>
+                                        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="https://www.linkedin.com/in/brooklyn-pollmann-7ba679434/">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fas fa-circle fa-stack-2x"></i>
+                                        <i class="fab fa-linkedin-in fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="small text-center text-muted fst-italic">Copyright &copy; Your Website 2023</div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="js/scripts.js"></script>
+    </body>
+</html>
