@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Choose Your Own Adventure</title>
+        <link href="startbootstrap-clean-blog-gh-pages/css/styles.css" rel="stylesheet" />
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <style>
+            :root {
+                --ink: #1f2937;
+                --muted: #667085;
+                --accent: #356e78;
+                --accent-dark: #285660;
+                --page: #f3f5f7;
+                --line: #e2e7ec;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+                color: var(--ink);
+                background: var(--page);
+                font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            }
+
+            #mainNav {
+                position: relative;
+                background: #fff;
+                border-bottom: 1px solid var(--line);
+                box-shadow: 0 2px 10px rgba(31, 41, 55, 0.06);
+            }
+
+            .adventure-app {
+                width: min(780px, calc(100% - 2rem));
+                margin: 3rem auto;
+                padding: clamp(1.5rem, 5vw, 3rem);
+                border: 1px solid var(--line);
+                border-radius: 1.25rem;
+                background: #fff;
+                box-shadow: 0 12px 36px rgba(31, 41, 55, 0.07);
+            }
+
+            .eyebrow {
+                margin: 0 0 0.5rem;
+                color: var(--accent);
+                font-size: 0.75rem;
+                font-weight: 700;
+                letter-spacing: 0.12em;
+                text-align: center;
+                text-transform: uppercase;
+            }
+
+            h1,
+            .story-title,
+            .decision-prompt {
+                text-align: center;
+            }
+
+            h1 {
+                margin: 0;
+                font-size: clamp(1.8rem, 5vw, 2.5rem);
+            }
+
+            .intro {
+                margin: 0.75rem 0 2rem;
+                color: var(--muted);
+                text-align: center;
+            }
+
+            .story-title {
+                margin: 0 0 1.25rem;
+                color: var(--accent-dark);
+                font-size: 1.25rem;
+            }
+
+            .story-log {
+                display: grid;
+                gap: 0.75rem;
+            }
+
+            .story-entry {
+                margin: 0;
+                padding: 1rem 1.1rem;
+                border-left: 3px solid #c6dadd;
+                border-radius: 0.25rem 0.75rem 0.75rem 0.25rem;
+                background: #f7f9fa;
+                line-height: 1.7;
+            }
+
+            .choice-record {
+                border-left-color: var(--accent);
+                color: var(--accent-dark);
+                font-weight: 650;
+            }
+
+            .ending-entry {
+                border-left-color: #b28a52;
+                background: #fbf8f2;
+            }
+
+            .decision-panel {
+                margin-top: 1.5rem;
+                padding: 1.25rem;
+                border: 1px solid var(--line);
+                border-radius: 1rem;
+                background: #fbfcfd;
+            }
+
+            .progress {
+                margin: 0 0 0.5rem;
+                color: var(--muted);
+                font-size: 0.8rem;
+                font-weight: 700;
+                letter-spacing: 0.06em;
+                text-align: center;
+                text-transform: uppercase;
+            }
+
+            .decision-prompt {
+                margin: 0 0 1rem;
+                font-size: 1.2rem;
+            }
+
+            .controls,
+            .restart-controls {
+                display: grid;
+                gap: 0.65rem;
+            }
+
+            .choice-button,
+            .restart-button {
+                width: 100%;
+                padding: 0.9rem 1rem;
+                border: 1px solid #d5dde3;
+                border-radius: 0.75rem;
+                color: var(--ink);
+                background: #fff;
+                font: inherit;
+                font-weight: 600;
+                cursor: pointer;
+                text-align: left;
+                transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+            }
+
+            .choice-button:hover,
+            .restart-button:hover {
+                transform: translateY(-1px);
+                border-color: var(--accent);
+                background: #f2f8f8;
+            }
+
+            .choice-button:focus-visible,
+            .restart-button:focus-visible {
+                outline: 3px solid rgba(53, 110, 120, 0.35);
+                outline-offset: 2px;
+            }
+
+            .restart-controls {
+                margin-top: 1rem;
+            }
+
+            .restart-button {
+                color: #fff;
+                border-color: var(--accent);
+                background: var(--accent);
+                text-align: center;
+            }
+
+            @media (min-width: 992px) {
+                #mainNav .navbar-nav > li.nav-item > a.nav-link {
+                    color: #212529;
+                }
+
+                #mainNav .navbar-nav > li.nav-item > a.nav-link:hover,
+                #mainNav .navbar-nav > li.nav-item > a.nav-link:focus {
+                    color: #0085a1;
+                }
+            }
+
+            @media (max-width: 575px) {
+                .adventure-app {
+                    width: calc(100% - 1rem);
+                    margin: 1.25rem auto;
+                    padding: 1.25rem;
+                }
+
+                .decision-panel {
+                    padding: 1rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-light" id="mainNav">
+            <div class="container px-4 px-lg-5">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    Menu
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto py-4 py-lg-0">
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="startbootstrap-clean-blog-gh-pages/index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="webapp.html">Choose Your Own Adventure</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="fromscratch.html">From Scratch</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <main class="adventure-app">
+            <p class="eyebrow">Interactive story</p>
+            <h1>Choose Your Own Adventure</h1>
+            <p class="intro">Choose a path at every turn and see where your story leads.</p>
+            <h2 id="story-title" class="story-title"></h2>
+            <div id="story-log" class="story-log" aria-live="polite"></div>
+            <section id="decision-panel" class="decision-panel" aria-live="polite" aria-labelledby="decision-prompt">
+                <p id="progress" class="progress"></p>
+                <h2 id="decision-prompt" class="decision-prompt"></h2>
+                <div id="controls" class="controls" role="group" aria-label="Choose what happens next"></div>
+            </section>
+            <div id="restart-controls" class="restart-controls"></div>
+        </main>
+
+        <script>
+            const adventures = [
+                {
+                    id: "clockwork",
+                    title: "The Clockmaker's Last Hour",
+                    guides: ["Mira, the apprentice clockmaker", "Orin, the retired sky-sailor", "a raven with a brass tag"],
+                    artifacts: ["a brass key", "a folded map", "a tiny glass star"],
+                    opening: "At midnight, every clock in Bellwether stops at the same second. A note on your windowsill says the city's heart has gone quiet. With {guide} beside you and {artifact} in your pocket, you set out for the clocktower above the rooftops.",
+                    scenes: [
+                        {
+                            prompt: "At the tower entrance, the gears turn backward and the front door is sealed. What do you do?",
+                            choices: [
+                                { text: "Study the gears for a hidden pattern", result: "You spot a rhythm in the reversed gears and open the lock without forcing it.", trait: "curiosity" },
+                                { text: "Climb the ivy to reach an upper window", result: "The climb is risky, but you pull yourself onto a narrow ledge and find a way inside.", trait: "courage" },
+                                { text: "Look for someone who might need help nearby", result: "A stranded messenger points out a side entrance and joins your effort to restore the clocks.", trait: "kindness" }
+                            ]
+                        },
+                        {
+                            prompt: "Inside, a staircase rotates between three floors. Which route do you take?",
+                            choices: [
+                                { text: "Decode the symbols carved into the railing", result: "The symbols reveal a sequence, and the staircase settles on the floor you need.", trait: "curiosity" },
+                                { text: "Leap for the landing as it swings past", result: "You land hard but safely, reaching the next chamber before the stairs turn again.", trait: "courage" },
+                                { text: "Guide your companion across one step at a time", result: "Moving together, you steady the staircase and help your companion reach the landing.", trait: "kindness" }
+                            ]
+                        },
+                        {
+                            prompt: "A tiny clockwork bird blocks the corridor, its wing caught in a gear.",
+                            choices: [
+                                { text: "Examine the mechanism and find its release", result: "You understand the delicate latch and free the bird without damaging its gears.", trait: "curiosity" },
+                                { text: "Reach into the moving gears and pull it free", result: "You risk a scrape, but the bird flutters free and leads you toward the tower's center.", trait: "courage" },
+                                { text: "Slow the machine so the bird can escape gently", result: "The bird is unharmed. It circles you once, then guides you deeper into the tower.", trait: "kindness" }
+                            ]
+                        },
+                        {
+                            prompt: "A bridge of thin brass plates stretches over the tower's open heart.",
+                            choices: [
+                                { text: "Test each plate to find the safest pattern", result: "You discover the plates ring in a sequence and cross with confidence.", trait: "curiosity" },
+                                { text: "Run straight across before the bridge shifts", result: "The bridge tilts beneath you, but you keep your balance and reach the other side.", trait: "courage" },
+                                { text: "Cross slowly while keeping everyone together", result: "Your steady pace lets the whole group cross without leaving anyone behind.", trait: "kindness" }
+                            ]
+                        },
+                        {
+                            prompt: "At the center, the master clock is losing its final minute. How will you restart it?",
+                            choices: [
+                                { text: "Rebuild the timing sequence from the old notes", result: "You fit the forgotten sequence together and the clock begins to hum.", trait: "curiosity" },
+                                { text: "Turn the central wheel by hand", result: "The wheel resists, then yields beneath your strength. The tower shudders awake.", trait: "courage" },
+                                { text: "Ask the gathered clockmakers to help together", result: "Every pair of hands finds a place, and the clock responds to the city's shared effort.", trait: "kindness" }
+                            ]
+                        },
+                        {
+                            prompt: "The clock asks for one final sound to set the city moving again.",
+                            choices: [
+                                { text: "Listen for the note hidden in its ticking", result: "You match the clock's quiet rhythm and ring the exact note it has been missing.", trait: "curiosity" },
+                                { text: "Ring the great bell with all your strength", result: "The bell's clear note rolls across Bellwether, and every clock answers.", trait: "courage" },
+                                { text: "Invite the people outside to ring their own bells", result: "A chorus rises from every street. The city wakes to a sound no single person could make.", trait: "kindness" }
+                            ]
+                        }
+                    ],
+                    endings: {
+                        curiosity: "Bellwether's clocks restart in perfect harmony. Your careful questions reveal that the tower was not broken—it was waiting for someone to understand its song. The clockmakers invite you to help uncover its next mystery.",
+                        courage: "The tower's bell rings across the rooftops, and the city begins to move again. Your bold choices become a favorite Bellwether story, retold whenever someone faces an impossible climb.",
+                        kindness: "The clocks restart as neighbors gather beneath the tower. By bringing people together, you give Bellwether more than its lost hour: you give the city a reason to look after one another."
+                    }
+                },
+                {
+                    id: "europa",
+                    title: "The Signal Beyond Europa",
+                    guides: ["Nia, the station pilot", "Pebble, a maintenance drone", "the ship's soft-spoken navigation AI"],
+                    artifacts: ["a cracked signal prism", "a hand-drawn star chart", "a pocket-sized solar flare"],
+                    opening: "A lonely distress signal flickers from beneath Europa's ice. The research station has gone silent, and its orbit is drifting toward a field of debris. With {guide} at your side and {artifact} in hand, you launch into the dark.",
+                    scenes: [
+                        {
+                            prompt: "Your ship reaches the ice moon, but the landing beacon is dark. What is your approach?",
+                            choices: [
+                                { text: "Analyze the signal for a hidden landing code", result: "A pattern emerges in the static, guiding your ship to a clear patch of ice.", trait: "curiosity" },
+                                { text: "Pilot through the storm and land by sight", result: "The ship shakes through the ice storm, but your steady hands bring it safely down.", trait: "courage" },
+                                { text: "Send a warm message before attempting contact", result: "A faint reply comes back. Someone at the station is listening and helps you find shelter.", trait: "kindness" }
+                            ]
+                        },
+                        {
+                            prompt: "A split in the ice separates you from the station hatch.",
+                            choices: [
+                                { text: "Map a route using the moon's tremors", result: "You read the ice's shifting rhythm and find a stable path across.", trait: "curiosity" },
+                                { text: "Jump the narrowest part of the fissure", result: "Your boots hit the far side just as the ice cracks behind you.", trait: "courage" },
+                                { text: "Anchor a safety line for the whole team", result: "Everyone crosses securely, and the crew's trust in one another grows.", trait: "kindness" }
+                            ]
+                        },
+                        {
+                            prompt: "Inside the station, an engineer is trapped behind a jammed pressure door.",
+                            choices: [
+                                { text: "Study the door's control panel for a manual release", result: "You find a hidden release sequence and open the door without disturbing the station.", trait: "curiosity" },
+                                { text: "Force the emergency lever into position", result: "The lever strains, then gives way. The engineer is free and the station stays sealed.", trait: "courage" },
+                                { text: "Talk the engineer through opening it from their side", result: "Working together, you open the door slowly and keep everyone calm.", trait: "kindness" }
+                            ]
+                        },
+                        {
+                            prompt: "The station's power core is dimming, and the distress signal is growing weaker.",
+                            choices: [
+                                { text: "Trace the power loss through the station logs", result: "The logs reveal a clever reroute that restores power without draining the reserve.", trait: "curiosity" },
+                                { text: "Reroute the power manually at the control spine", result: "You cross the sparking control room and reconnect the failing line.", trait: "courage" },
+                                { text: "Ask the crew to share power from their lab equipment", result: "The crew pools its remaining energy, bringing the core back online together.", trait: "kindness" }
+                            ]
+                        },
+                        {
+                            prompt: "A field of debris is closing in before the station can launch.",
+                            choices: [
+                                { text: "Calculate a narrow path through the debris", result: "Your calculations uncover a safe corridor through the shifting fragments.", trait: "curiosity" },
+                                { text: "Take the controls and guide the station out", result: "You steer through the closest pass and bring the station clear of danger.", trait: "courage" },
+                                { text: "Coordinate the crew to move the station in stages", result: "Each person handles one task, and the station glides out of danger as a team.", trait: "kindness" }
+                            ]
+                        },
+                        {
+                            prompt: "The rescue ship is ready. How do you send the station's final signal home?",
+                            choices: [
+                                { text: "Decode the signal's original message", result: "You uncover a message of discovery hidden in the transmission and send it back intact.", trait: "curiosity" },
+                                { text: "Boost the signal with the ship's last charge", result: "The signal shines across the system, and a rescue fleet answers its call.", trait: "courage" },
+                                { text: "Let every rescued crew member record a message", result: "Their voices fill the transmission with relief, gratitude, and the promise of home.", trait: "kindness" }
+                            ]
+                        }
+                    ],
+                    endings: {
+                        curiosity: "The station returns home carrying a discovery no one expected: the signal was also a map to a new ice-cavern ocean. Your careful investigation opens a new chapter of exploration.",
+                        courage: "You guide the station clear just in time. When the rescue ships arrive, the crew tells them how you kept moving through every danger—and the signal becomes a beacon for future travelers.",
+                        kindness: "The station's crew makes it home together. They remember the rescue not as one person's triumph, but as a chain of people choosing to help each other when the stars felt very far away."
+                    }
+                },
+                {
+                    id: "sands",
+                    title: "The Library Beneath the Dunes",
+                    guides: ["Samira, a traveling cartographer", "Tavi, a young desert fox", "the keeper of a wandering caravan"],
+                    artifacts: ["a compass of blue glass", "a map that redraws itself", "a small jar of singing sand"],
+                    opening: "Once each century, a library rises beneath the desert dunes. This morning, its blue doors appear on the horizon—and a storm is already coming. With {guide} beside you and {artifact} in hand, you begin the journey.",
+                    scenes: [
+                        {
+                            prompt: "The first dune hides three paths, and the wind is changing. Which do you choose?",
+                            choices: [
+                                { text: "Read the wind-carved marks for a hidden route", result: "The marks trace a sheltered path toward the library's outer wall.", trait: "curiosity" },
+                                { text: "Take the shortest ridge before the storm arrives", result: "You race across the ridge and reach the wall just ahead of the wind.", trait: "courage" },
+                                { text: "Share supplies with a caravan taking the longer path", result: "The caravan welcomes you along, and no one has to cross the dunes alone.", trait: "kindness" }
+                            ]
+                        },
+                        {
+                            prompt: "A stone arch asks a riddle before it will open.",
+                            choices: [
+                                { text: "Study the carved clues until the answer appears", result: "You solve the old riddle and the arch slides open without a sound.", trait: "curiosity" },
+                                { text: "Speak the answer you believe in, even if unsure", result: "Your confident guess is right; the arch opens to reveal a cool passage.", trait: "courage" },
+                                { text: "Invite your companions to solve it together", result: "Each person notices a different clue, and together you find the answer.", trait: "kindness" }
+                            ]
+                        },
+                        {
+                            prompt: "Inside, a shelf has collapsed over a stack of fragile books.",
+                            choices: [
+                                { text: "Inspect the shelf's supports before moving anything", result: "You find a safe way to lift the shelf and protect the books beneath it.", trait: "curiosity" },
+                                { text: "Lift the heavy beam before the sand reaches the books", result: "You brace the beam long enough for the books to be carried to safety.", trait: "courage" },
+                                { text: "Organize everyone into a careful rescue line", result: "The books pass gently from hand to hand, and every page is saved.", trait: "kindness" }
+                            ]
+                        },
+                        {
+                            prompt: "A hallway of mirrors shows a different destination in every reflection.",
+                            choices: [
+                                { text: "Look for the reflection that repeats a symbol", result: "A repeated symbol reveals the true hallway, leading you deeper into the library.", trait: "curiosity" },
+                                { text: "Choose a reflection and walk through decisively", result: "You step through the uncertain image and find the real passage on the other side.", trait: "courage" },
+                                { text: "Hold hands so no one gets separated", result: "The mirrors lose their trick when the group stays together, revealing the true path.", trait: "kindness" }
+                            ]
+                        },
+                        {
+                            prompt: "The storm reaches the library as its central archive begins to flood with sand.",
+                            choices: [
+                                { text: "Find the mechanism that redirects the sand", result: "You uncover an old channel and guide the sand away from the archive.", trait: "curiosity" },
+                                { text: "Climb to the lever above the rising dunes", result: "You reach the lever through the blowing sand and open the archive's shutters.", trait: "courage" },
+                                { text: "Help the librarians move the most precious books", result: "Together, you protect the books that matter most before the storm passes.", trait: "kindness" }
+                            ]
+                        },
+                        {
+                            prompt: "At the heart of the library, one book can be carried back to the world above.",
+                            choices: [
+                                { text: "Choose the book whose strange script you can decipher", result: "The book reveals how the library travels and where it will appear next.", trait: "curiosity" },
+                                { text: "Choose the account of the library's first explorer", result: "The explorer's story gives you the courage to lead others to the library one day.", trait: "courage" },
+                                { text: "Choose the book filled with messages from its visitors", result: "The book holds hundreds of small hopes, reminding you that knowledge belongs to everyone.", trait: "kindness" }
+                            ]
+                        }
+                    ],
+                    endings: {
+                        curiosity: "You emerge with a book that explains the library's wandering path. The desert still keeps its mysteries, but now you know how to find the doors when they rise again.",
+                        courage: "You make it back through the storm with the library's story in hand. Your account inspires a new generation of explorers to seek the truth beneath the dunes.",
+                        kindness: "The librarians and caravan leave the dunes together, carrying rescued books and shared stories. The library's greatest treasure turns out to be the people who protect its knowledge."
+                    }
+                }
+            ];
+
+            const storyTitle = document.querySelector("#story-title");
+            const storyLog = document.querySelector("#story-log");
+            const decisionPanel = document.querySelector("#decision-panel");
+            const decisionPrompt = document.querySelector("#decision-prompt");
+            const progress = document.querySelector("#progress");
+            const controls = document.querySelector("#controls");
+            const restartControls = document.querySelector("#restart-controls");
+            let state;
+            let previousAdventureId = null;
+
+            function randomItem(items) {
+                return items[Math.floor(Math.random() * items.length)];
+            }
+
+            function personalize(text, guide, artifact) {
+                return text
+                    .replaceAll("{guide}", guide)
+                    .replaceAll("{artifact}", artifact);
+            }
+
+            function addStoryEntry(text, className = "") {
+                const entry = document.createElement("p");
+                entry.className = `story-entry ${className}`.trim();
+                entry.textContent = text;
+                storyLog.appendChild(entry);
+            }
+
+            function createButton(text, className, action) {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = className;
+                button.textContent = text;
+                button.addEventListener("click", action);
+                return button;
+            }
+
+            function renderDecision() {
+                const scene = state.story.scenes[state.decisionIndex];
+                progress.textContent = `Decision ${state.decisionIndex + 1} of ${state.story.scenes.length}`;
+                decisionPrompt.textContent = scene.prompt;
+                controls.replaceChildren();
+
+                scene.choices.forEach((choice) => {
+                    const button = createButton(choice.text, "choice-button", () => makeChoice(choice));
+                    controls.appendChild(button);
+                });
+            }
+
+            function makeChoice(choice) {
+                state.scores[choice.trait] += 1;
+                addStoryEntry(`You chose “${choice.text}.”`, "choice-record");
+                addStoryEntry(choice.result);
+                state.decisionIndex += 1;
+
+                if (state.decisionIndex === state.story.scenes.length) {
+                    finishAdventure();
+                    return;
+                }
+
+                renderDecision();
+            }
+
+            function finishAdventure() {
+                const traits = Object.keys(state.scores);
+                const strongestTrait = traits.reduce((strongest, trait) =>
+                    state.scores[trait] > state.scores[strongest] ? trait : strongest
+                );
+                addStoryEntry(state.story.endings[strongestTrait], "ending-entry");
+                decisionPanel.hidden = true;
+                restartControls.replaceChildren(
+                    createButton("Begin another story", "restart-button", startNewAdventure)
+                );
+            }
+
+            function startNewAdventure() {
+                const availableAdventures = adventures.filter((adventure) => adventure.id !== previousAdventureId);
+                const template = randomItem(availableAdventures.length ? availableAdventures : adventures);
+                const guide = randomItem(template.guides);
+                const artifact = randomItem(template.artifacts);
+
+                previousAdventureId = template.id;
+                state = {
+                    story: {
+                        ...template,
+                        scenes: template.scenes.map((scene) => ({
+                            prompt: personalize(scene.prompt, guide, artifact),
+                            choices: scene.choices.map((choice) => ({
+                                ...choice,
+                                text: personalize(choice.text, guide, artifact),
+                                result: personalize(choice.result, guide, artifact)
+                            }))
+                        })),
+                        endings: Object.fromEntries(
+                            Object.entries(template.endings).map(([trait, ending]) => [
+                                trait,
+                                personalize(ending, guide, artifact)
+                            ])
+                        )
+                    },
+                    decisionIndex: 0,
+                    scores: { curiosity: 0, courage: 0, kindness: 0 }
+                };
+
+                storyTitle.textContent = template.title;
+                storyLog.replaceChildren();
+                addStoryEntry(personalize(template.opening, guide, artifact));
+                decisionPanel.hidden = false;
+                restartControls.replaceChildren();
+                renderDecision();
+            }
+
+            startNewAdventure();
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
